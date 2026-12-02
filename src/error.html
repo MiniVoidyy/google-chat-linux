@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Google Chat is offline</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #ffffff;
+      --fg: #202124;
+      --muted: #5f6368;
+      --card: #f8f9fa;
+      --border: #dadce0;
+      --accent: #0f9d58;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #202124;
+        --fg: #e8eaed;
+        --muted: #9aa0a6;
+        --card: #292a2d;
+        --border: #3c4043;
+        --accent: #34a853;
+      }
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 32px;
+      background: var(--bg);
+      color: var(--fg);
+      font: 15px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    .card {
+      width: min(480px, 100%);
+      padding: 36px;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      background: var(--card);
+      text-align: center;
+    }
+    .logo {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 20px;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #0f9d58, #1a73e8);
+    }
+    .logo svg { width: 38px; height: 38px; }
+    h1 { margin: 0 0 8px; font-size: 22px; font-weight: 600; }
+    p { margin: 0 0 20px; color: var(--muted); }
+    .detail {
+      margin: 0 0 24px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: color-mix(in srgb, var(--fg) 6%, transparent);
+      color: var(--muted);
+      font: 12px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace;
+      word-break: break-word;
+      text-align: left;
+      white-space: pre-wrap;
+    }
+    .actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    button, a.button {
+      appearance: none;
+      border: 0;
+      border-radius: 999px;
+      padding: 11px 22px;
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: filter .15s ease;
+    }
+    button:hover, a.button:hover { filter: brightness(1.08); }
+    button { background: var(--accent); color: #fff; }
+    a.button { background: transparent; color: var(--accent); border: 1px solid var(--border); }
+    .hint { margin-top: 22px; font-size: 12px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="logo" aria-hidden="true">
+      <svg viewBox="0 0 64 64" fill="none">
+        <path d="M32 8C17.6 8 6 18.6 6 31.7c0 7.6 3.5 14.4 9.1 19v8.1c0 1.3 1.5 2.1 2.6 1.3l8-5.4c2 .5 4.4.7 6.3.7 14.4 0 26-10.6 26-23.7S46.4 8 32 8Z" fill="#fff"/>
+        <circle cx="22.5" cy="31" r="3.1" fill="#0f9d58"/>
+        <circle cx="32" cy="31" r="3.1" fill="#1a73e8"/>
+        <circle cx="41.5" cy="31" r="3.1" fill="#f4b400"/>
+      </svg>
+    </div>
+    <h1>Can't reach Google Chat</h1>
+    <p>Check your internet connection, then try again.</p>
+    <div class="detail" id="detail"></div>
+    <div class="actions">
+      <button id="retry" autofocus>Try again</button>
+      <a class="button" href="https://chat.google.com/" target="_blank" rel="noreferrer">Open in browser</a>
+    </div>
+    <div class="hint">Google Chat for Linux</div>
+  </main>
+  <script>
+    const params = new URLSearchParams(location.search);
+    const code = params.get('code');
+    const description = params.get('description');
+    const url = params.get('url');
+    const lines = [];
+    if (description) lines.push(description + (code ? ' (' + code + ')' : ''));
+    if (url) lines.push(url);
+    const detail = document.getElementById('detail');
+    if (lines.length) detail.textContent = lines.join('\n');
+    else detail.remove();
+
+    const target = url || 'https://chat.google.com/';
+    document.getElementById('retry').addEventListener('click', () => {
+      location.replace(target);
+    });
+  </script>
+</body>
+</html>

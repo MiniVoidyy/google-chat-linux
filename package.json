@@ -1,0 +1,53 @@
+{
+  "name": "google-chat-linux",
+  "productName": "Google Chat",
+  "version": "1.0.0",
+  "description": "Unofficial native Google Chat client for Linux",
+  "main": "src/main.js",
+  "desktopName": "google-chat.desktop",
+  "author": "Google Chat Linux",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "pack:dir": "electron-builder --linux dir",
+    "pack:appimage": "electron-builder --linux AppImage",
+    "icons": "bash scripts/make-icons.sh"
+  },
+  "dependencies": {
+    "ws": "8.18.3"
+  },
+  "devDependencies": {
+    "electron": "45.6.0",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "com.google.chat.linux",
+    "productName": "Google Chat",
+    "executableName": "google-chat",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "linux": {
+      "target": ["AppImage"],
+      "category": "Network;InstantMessaging;Chat;",
+      "icon": "build/icons",
+      "syncDesktopName": true,
+      "desktop": {
+        "entry": {
+          "Name": "Google Chat",
+          "Comment": "Google Chat desktop client for Linux",
+          "StartupWMClass": "google-chat"
+        }
+      }
+    },
+    "appImage": {
+      "artifactName": "Google-Chat-${version}-${arch}.AppImage",
+      "executableArgs": []
+    }
+  }
+}
